@@ -451,6 +451,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 .pm-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:34px}
 .pm-tag{font-family:var(--display);font-size:clamp(22px,2.6vw,34px);text-transform:uppercase;line-height:1.1}
 .pm-tag span{color:var(--red)}
+.g-badge{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 14px;border:1px solid #333;background:rgba(255,255,255,.04);font-size:14px;color:#fff;border-radius:2px;transition:.2s}
+.g-badge:hover{border-color:#fff}
+.g-badge .st{color:#FBBC05;letter-spacing:2px;font-size:15px}
+.g-badge b{font-weight:800}
+.g-badge small{color:#aaa;font-size:12px}
+.hero-offer{display:block;margin-top:14px;font-size:15px!important;color:#cfcfcf!important;margin-bottom:0!important}
+.hero-offer a{color:#fff;text-decoration:underline}
+.incl{margin-top:14px;font-size:14px;color:#bbb}
+.incl b{color:#fff;display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.limited{display:inline-block;margin-left:8px;background:#fff;color:#000;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
 .hero-sub{color:#fff!important;font-weight:600;border-left:3px solid var(--red);padding-left:14px;margin-bottom:14px}
 @media (max-width:1000px){.pm-head{grid-template-columns:1fr;gap:20px}.pm-proof{grid-template-columns:1fr 1fr}.pm-6p{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.pm-6p{grid-template-columns:1fr}.pm-6p div{padding:22px 20px}.pm-proof div{padding:20px 18px}}
@@ -559,8 +569,10 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
       <p class="hero-more">Fast, high-intensity training that maximises reps, ball touches and decisions under pressure. Technical coaching, strength and conditioning and recovery, all under one roof in our premium indoor facility.</p>
       <div class="cta-row">
         <a href="#enquire" class="btn">Book a session <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#programs" class="btn ghost">Explore programs</a>
+        <a href="first-session.html" class="btn ghost">First 1:1 session $90</a>
       </div>
+      <p class="hero-offer">New families: first 1:1 session <b>$90</b> (normally $120). No commitment. <a href="first-session.html">See the offer</a></p>
+      <a class="g-badge" href="https://www.google.com/maps/place/?q=place_id:ChIJb1LZujBr1moR9FJtr0jPr4k" target="_blank" rel="noopener" aria-label="Rated 5.0 on Google, read our reviews"><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>5.0</b> on Google</span><small>Read reviews &rarr;</small></a>
     </div>
     <div class="hero-crest"><img src="logo.png?v=c2" alt="Prodigy Futbol Lab crest"></div>
   </div>
@@ -639,7 +651,7 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){$('ckEyebrow').textContent='R
     <div class="prog-grid">
       <article class="card feature reveal">
         <div>
-          <span class="badge">Register interest</span>
+          <span class="badge">Register interest</span><span class="limited">Limited places for 2027</span>
           <h3 style="margin-top:18px">PFL Academy</h3>
           <p>Our flagship program for ambitious young footballers who want to challenge themselves, train with intensity and maximise their potential in a structured player-development environment.</p>
         </div>
@@ -649,7 +661,9 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){$('ckEyebrow').textContent='R
             <li>3 training days per week</li>
             <li>Technical, tactical and athletic development</li>
             <li>A proven pathway into NPL environments</li>
+            <li>Individual development plan, reviewed every 4 to 6 weeks</li>
           </ul>
+          <div class="incl"><b>Included in the season fee</b>Training across all four terms, including strength and conditioning; club and FFV registration; PFL training kit and club playing kit.<br><span style="color:#888">Tournaments, travel, 1:1 sessions and holiday programs are extra.</span></div>
           <a href="#enquire" class="btn" data-interest="Academy trial">Register for trials</a>
         </div>
       </article>
@@ -729,7 +743,7 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){$('ckEyebrow').textContent='R
       </div>
     </div>
     <a href="first-session.html" class="fs-banner reveal"><span class="tag">New families</span><span><b>First 1:1 session $90</b> <s>$120</s> &nbsp;·&nbsp; <b>Bring a friend: $60 each</b> <s>$80</s></span><span class="go">Claim offer &rarr;</span></a>
-    <p class="note">Academy program fees are provided after trials. Prices in AUD.</p>
+    <p class="note">Academy program fees are provided after trials. 2027 academy squads have limited places. Prices in AUD.</p>
   </div>
 </section>
 
@@ -915,13 +929,14 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){$('ckEyebrow').textContent='R
     <div class="reveal">
       <div class="eyebrow">Book &amp; enquire</div>
       <h2>Start training</h2>
-      <p class="lead">Tell us a little about your player and Coach Tom will get back to you to lock in a time.</p>
+      <p class="lead">Tell us a little about your player and Coach Tom will get back to you within 24 hours to lock in a time.</p>
       <ul class="checks">
         <li>Bookings for 1:1, small-group and group sessions</li>
         <li>Academy trial registrations (U7 to U13)</li>
         <li>Holiday clinic interest</li>
         <li>Club, school and partnership enquiries</li>
       </ul>
+      <a class="g-badge" href="https://www.google.com/maps/place/?q=place_id:ChIJb1LZujBr1moR9FJtr0jPr4k" target="_blank" rel="noopener"><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>5.0</b> on Google</span><small>Read reviews &rarr;</small></a>
       <p class="note" style="margin-top:26px">Bookings: call or text Coach Tom on <b style="color:#fff">0416 121 596</b>.<br>All other enquiries: WhatsApp <b style="color:#fff">0421 441 200</b> or email <b style="color:#fff">info@pflab.com.au</b>.</p>
     </div>
     <div class="reveal">
