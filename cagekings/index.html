@@ -420,7 +420,7 @@ fbq('track', 'PageView');
 .ck-forms{max-width:820px}
 .ck-form{display:none}.ck-form.on{display:block}
 .ck-form .intro{color:var(--muted);margin-bottom:22px}
-.ck-u18{display:none}.ck-u18.on{display:block}
+.ck-u18{display:none}.ck-u18.on{display:block}.ck-oq{display:none}.ck-oq.on{display:block}
 .ck-sats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}.ck-sats label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);padding:10px 12px;font-size:14px;text-transform:none;letter-spacing:0;font-weight:600;color:#ddd;cursor:pointer}.ck-sats label.bad{border-color:var(--red)}.ck-sats input{width:auto!important;height:auto;flex:none;margin:0;padding:0}.ck-sats label span{white-space:nowrap}.ck-note{font-size:13px;color:var(--muted);margin:8px 0 14px}@media (max-width:640px){.ck-sats{grid-template-columns:1fr 1fr}}
 .ck-done{display:none;background:var(--ink);border:1px solid var(--red);padding:34px}.ck-done.show{display:block}
 .ck-done h3{font-size:36px;margin-bottom:10px}
@@ -518,8 +518,9 @@ fbq('track', 'PageView');
           <div class="field"><label>Suburb</label><input name="Suburb" autocomplete="address-level2"></div>
           <div class="field"><label>Current club (if any)</label><input name="Current club"></div>
         </div>
+        <div class="field ck-oq" data-oq data-leagueonly><label>Any players under 18 in this team? *</label><select name="Players under 18" data-oqreq><option value="">Select</option><option>Yes</option><option>No</option></select></div>
         <div class="ck-u18" data-u18 data-leagueonly>
-          <h3 class="fh">Junior divisions <span>(players under 18)</span></h3>
+          <h3 class="fh">Players under 18 <span>(parent or guardian consent)</span></h3>
           <div class="field"><label>Player name(s) *</label><input name="Player name(s)" data-u18req placeholder="If you are registering on behalf of a player"></div>
           <label class="consent"><input type="checkbox" name="Parent or guardian" value="Yes" data-u18req> I am the parent or guardian of the player(s), or the team manager acting with their parents' permission. *</label>
           <label class="consent"><input type="checkbox" name="Media consent" value="Yes"> Photos and video of the player(s) may be used on Cage Kings and PFL social media and website. (Optional)</label>
@@ -826,15 +827,17 @@ var CK_FEES={'16+ Open (5v5)':550};for(var _a=8;_a<=16;_a++)CK_FEES['U'+_a+' (5v
   var h=location.hash.replace('#','');if(['list','refs','sponsor','interest'].indexOf(h)>-1){show(h);setTimeout(function(){document.getElementById('register').scrollIntoView()},50)}
 
   var div=document.querySelector('[data-div]'),u18=document.querySelector('[data-u18]');ckAgeOptions(div,' (5v5)');ckAgeOptions(document.querySelector('select[name="Interested in"]'),'','<option>Watching / general updates</option>');ckApplyAgeYears();
-  div.addEventListener('change',function(){u18.classList.toggle('on',/^U\d/.test(div.value))});
+  var oq=document.querySelector('[data-oq]'),oqs=oq.querySelector('select');
+  function ckU18(){var op=/^16\+ Open/.test(div.value);oq.classList.toggle('on',op);u18.classList.toggle('on',/^U\d/.test(div.value)||(op&&oqs.value==='Yes'))}
+  div.addEventListener('change',ckU18);oqs.addEventListener('change',ckU18);
 
   document.querySelectorAll('.ck-form').forEach(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();err.style.display='none';
-      var bad=[],isU18=f.id==='f-interest'&&u18.classList.contains('on'),isTeamReg=f.id==='f-interest'&&/^(A team|Full-season|Weekly|Standby)/.test(f.querySelector('[name="Registering as"]').value);
+      var bad=[],isU18=f.id==='f-interest'&&u18.classList.contains('on'),isOQ=f.id==='f-interest'&&oq.classList.contains('on'),isTeamReg=f.id==='f-interest'&&/^(A team|Full-season|Weekly|Standby)/.test(f.querySelector('[name="Registering as"]').value);
       f.querySelectorAll('input,select,textarea').forEach(function(i){
         if(i.closest('[hidden]'))return;
-        var req=i.required||(isU18&&i.hasAttribute('data-u18req'))||(isTeamReg&&i.hasAttribute('data-teamreq'));
+        var req=i.required||(isU18&&i.hasAttribute('data-u18req'))||(isOQ&&i.hasAttribute('data-oqreq'))||(isTeamReg&&i.hasAttribute('data-teamreq'));
         var v=i.type==='checkbox'?i.checked:i.value.trim()!=='';
         var ok=req?v:true;
         if(ok&&i.type==='email'&&i.value.trim())ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim());
@@ -845,7 +848,7 @@ var CK_FEES={'16+ Open (5v5)':550};for(var _a=8;_a<=16;_a++)CK_FEES['U'+_a+' (5v
       if(bad.length){err.textContent='Please complete the highlighted fields and required tick boxes (mobile as 04xx xxx xxx, teams need at least 5 players).';err.style.display='block';bad[0].focus();return}
       if(document.getElementById('ck_honey').value)return;
       var data={};f.querySelectorAll('input[name],select[name],textarea[name]').forEach(function(i){
-        if(i.closest('[data-u18]')&&!isU18)return;if(i.closest('[hidden]')||!i.name)return;
+        if(i.closest('[data-u18]')&&!isU18)return;if(i.closest('[data-oq]')&&!isOQ)return;if(i.closest('[hidden]')||!i.name)return;
         data[i.name]=i.type==='checkbox'?(i.checked?'Yes':'No'):i.value.trim()});
       if(f.__sats&&f.__sats.length)data['Saturdays']=f.__sats.map(function(d){return ckLabel(d,true)}).join(', ');
       var who=data['Team name']||data['Business']||data['Contact name']||data['Name']||'';
@@ -878,7 +881,7 @@ var CK_FEES={'16+ Open (5v5)':550};for(var _a=8;_a<=16;_a++)CK_FEES['U'+_a+' (5v
         .then(function(){btn.disabled=false;btn.textContent=lbl;wait.hidden=true});
     });
   });
-  document.getElementById('ckAgain').addEventListener('click',function(){document.querySelectorAll('.ck-form').forEach(function(f){f.reset()});u18.classList.remove('on');var ra=document.querySelector('[data-ck="regAs"]');if(ra)ra.dispatchEvent(new Event('change'));document.querySelector('.ck-tabs').style.display='';var sel=document.querySelector('.ck-tabs [aria-selected=true]');show(sel?sel.dataset.tab:'interest')});
+  document.getElementById('ckAgain').addEventListener('click',function(){document.querySelectorAll('.ck-form').forEach(function(f){f.reset()});u18.classList.remove('on');oq.classList.remove('on');var ra=document.querySelector('[data-ck="regAs"]');if(ra)ra.dispatchEvent(new Event('change'));document.querySelector('.ck-tabs').style.display='';var sel=document.querySelector('.ck-tabs [aria-selected=true]');show(sel?sel.dataset.tab:'interest')});
 })();
 </script>
 </body>
