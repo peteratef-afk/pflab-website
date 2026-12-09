@@ -390,7 +390,7 @@ fbq('track', 'PageView');
 .ck-strip div{background:var(--black);padding:28px 24px}
 .ck-strip b{display:block;font-family:var(--display);font-weight:400;font-size:40px;line-height:1;text-transform:uppercase}
 .ck-strip span{color:var(--muted);font-size:14px}
-.ck-divs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:46px}
+.ck-divs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
 .ck-div{border:1px solid var(--line);background:var(--ink);padding:30px 26px;display:flex;flex-direction:column}
 .ck-div .k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 .ck-div h3{font-size:40px;margin:10px 0 4px}
@@ -468,8 +468,8 @@ fbq('track', 'PageView');
       <h1>Cage Kings Launch Cup.<br><span class="red">Sunday 6 December.</span></h1>
       <p>5v5 futsal at Moorabbin Indoor Sports. U8 to U16 and 16+ Open.</p>
       <div class="ck-fees">
-        <div><small>U8 to U15</small><b>$330</b><span>entry · winners take $900</span></div>
-        <div><small>U16</small><b>$440</b><span>entry · winners take $1,200</span></div>
+        <div><small>U8 to U11</small><b>$330</b><span>entry · winners take $900</span></div>
+        <div><small>U12 to U16</small><b>$440</b><span>entry · winners take $1,200</span></div>
         <div><small>16+ Open</small><b>$550</b><span>entry · winners take $1,500</span></div>
       </div>
       <p class="ck-close" data-ck="cupClose"><b>Entries close Mon 30 Nov, 8pm.</b> No payment now.</p>
@@ -649,11 +649,10 @@ fbq('track', 'PageView');
     </div>
     <div class="ck-divs">
       <div class="ck-div reveal"><span class="k">Juniors</span><h3>U8 to U11</h3><span class="fmt">5 v 5 · born <span data-by="8-11">2016-2019</span></span><ul><li>Entry per team<b>$330</b></li><li>Winners take<b>$900</b></li></ul></div>
-      <div class="ck-div reveal"><span class="k">Juniors</span><h3>U12 to U15</h3><span class="fmt">5 v 5 · born <span data-by="12-15">2012-2015</span></span><ul><li>Entry per team<b>$330</b></li><li>Winners take<b>$900</b></li></ul></div>
-      <div class="ck-div reveal"><span class="k">Youth</span><h3>U16</h3><span class="fmt">5 v 5 · born <span data-by="16">2011</span></span><ul><li>Entry per team<b>$440</b></li><li>Winners take<b>$1,200</b></li></ul></div>
+      <div class="ck-div reveal"><span class="k">Juniors and youth</span><h3>U12 to U16</h3><span class="fmt">5 v 5 · born <span data-by="12-16">2011-2015</span></span><ul><li>Entry per team<b>$440</b></li><li>Winners take<b>$1,200</b></li></ul></div>
       <div class="ck-div feat reveal"><span class="k">Open</span><h3>16+ Open</h3><span class="fmt">5 v 5 · born <span data-by="open">2010 or earlier</span></span><ul><li>Entry per team<b>$550</b></li><li>Winners take<b>$1,500</b></li></ul></div>
     </div>
-    <p class="lead reveal" style="margin-top:22px;max-width:none">Register in your own age group, from U8 to U16 or 16+ Open. Once entries close we set the divisions from the registrations. Each division is a single age group or two consecutive age groups (for example U12-13), never more, and a big age group may be split into A and B. Each division plays a 3-hour session between 12pm and 6pm.</p>
+    <p class="lead reveal" style="margin-top:22px;max-width:none">Register in your own age group, from U8 to U16 or 16+ Open. Every age group is registered and played separately, and runs on the day only with at least 6 teams registered. A big age group may be split into A and B. Each division plays a 3-hour session between 12pm and 6pm.</p>
   </div>
 </section>
 
@@ -681,7 +680,7 @@ fbq('track', 'PageView');
       <div class="eyebrow">Seasons &amp; Grand Finals</div>
       <h2>Get seen.<br><span class="red">Get crowned.</span></h2>
       <p class="lead" data-ck="seasonP">Two seasons a year, each with 10 tournament Saturdays held every second week (5 per school term), starting 23 January 2027. Every round earns ladder points in your division, and the top 8 teams play the Grand Final after round 10. Club scouts attend league days and Grand Finals.</p>
-      <p class="lead" style="margin-top:14px">Each division needs at least 6 teams to run on a Saturday. If an age group is short, we combine it with the neighbouring age group (never more than two consecutive age groups). If a division still has fewer than 6 teams, it does not run that Saturday and entry for that Saturday is refunded in full.</p>
+      <p class="lead" style="margin-top:14px">Each age group runs on a Saturday only if at least 6 teams are registered in it. Age groups are not combined. If an age group has fewer than 6 teams, it does not run that Saturday and entry for that Saturday is refunded in full.</p>
     </div>
     <div class="ck-gf reveal"><span>Grand Final prizes</span><b>$5,000</b><small>16+ Open winners. Up to $3,000 for U16 and $2,000 for U12 to U15.</small></div>
   </div>
@@ -699,8 +698,8 @@ fbq('track', 'PageView');
   <div class="wrap ck-faq">
     <div class="reveal"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
     <details><summary>Who runs Cage Kings?</summary><p>Cage Kings is run by Prodigy Futbol Lab, a high-performance football academy in Oakleigh, Melbourne.</p></details>
-    <details><summary>Which age group is my team?</summary><p>Age groups go by year of birth and roll over every 1 January (the Launch Cup uses 2027 age groups). Register in the age group of your oldest player: U8 is born <span data-by="8">2019</span>, U12 born <span data-by="12">2015</span>, U15 born <span data-by="15">2012</span>, U16 born <span data-by="16">2011</span>, and 16+ Open is born <span data-by="open">2010 or earlier</span>. Once entries close we set the divisions from the teams entered, Each division is a single age group or two consecutive age groups (for example U12-13), never more. Each squad may include one player one year older (a dispensation), and girls may play down one year.</p></details>
-    <details><summary>Is there a minimum number of teams?</summary><p>Each division needs at least 6 teams to run on a Saturday. If an age group is short, we combine it with the neighbouring age group (never more than two consecutive age groups). If a division still has fewer than 6 teams, it does not run that Saturday and entry for that Saturday is refunded in full.</p></details>
+    <details><summary>Which age group is my team?</summary><p>Age groups go by year of birth and roll over every 1 January (the Launch Cup uses 2027 age groups). Register in the age group of your oldest player: U8 is born <span data-by="8">2019</span>, U12 born <span data-by="12">2015</span>, U15 born <span data-by="15">2012</span>, U16 born <span data-by="16">2011</span>, and 16+ Open is born <span data-by="open">2010 or earlier</span>. Every age group is registered and played separately. Each squad may include one player one year older (a dispensation), and girls may play down one year.</p></details>
+    <details><summary>Is there a minimum number of teams?</summary><p>Each age group runs on a Saturday only if at least 6 teams are registered in it. Age groups are not combined. If an age group has fewer than 6 teams, it does not run that Saturday and entry for that Saturday is refunded in full.</p></details>
     <details><summary>How big is a squad?</summary><p>Every division plays 5v5 with rolling substitutions. Teams need at least 5 players, with no maximum squad size.</p></details>
     <details data-ck="faqPay"><summary>How do I pay for the Launch Cup?</summary><p>Register your team on this page. No payment is needed yet. Once entries close on Monday 30 November, we'll email you your division, session time and the bank transfer details. Please don't pay until you receive that email. Entry is refunded in full only if a division is called off.</p></details>
     <details><summary>How are prizes paid?</summary><p>Prize money is paid to the winning team on the day.</p></details>
@@ -815,7 +814,7 @@ function ckApplyAgeYears(root){var Y=ckAgeYear();(root||document).querySelectorA
   (root||document).querySelectorAll('[data-ageyr]').forEach(function(e){e.textContent=Y})}
 function ckAgeOptions(sel,suffix,extra){var Y=ckAgeYear(),cur=sel.value,h='<option value="">Select</option>';for(var n=8;n<=16;n++)h+='<option value="U'+n+suffix+'" data-min="'+(Y-n)+'" data-max="'+(Y-n)+'">U'+n+': born '+(Y-n)+'</option>';
   h+='<option value="16+ Open'+suffix+'" data-min="0" data-max="'+(Y-17)+'">16+ Open: born '+(Y-17)+' or earlier</option>'+(extra||'');sel.innerHTML=h;sel.value=cur}
-var CK_FEES={'16+ Open (5v5)':550};for(var _a=8;_a<=16;_a++)CK_FEES['U'+_a+' (5v5)']=_a<=15?330:440;
+var CK_FEES={'16+ Open (5v5)':550};for(var _a=8;_a<=16;_a++)CK_FEES['U'+_a+' (5v5)']=_a<=11?330:440;
 (function(){
   var header=document.querySelector('header');
   function onScroll(){header.classList.toggle('scrolled',window.scrollY>30)}
