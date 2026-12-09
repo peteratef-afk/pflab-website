@@ -679,10 +679,10 @@ fbq('track', 'PageView');
     <div class="reveal">
       <div class="eyebrow">Seasons &amp; Grand Finals</div>
       <h2>Get seen.<br><span class="red">Get crowned.</span></h2>
-      <p class="lead" data-ck="seasonP">Two seasons a year, each with 10 tournament Saturdays held every second week (5 per school term), starting 23 January 2027. Every round earns ladder points in your division, and the top 8 teams play the Grand Final after round 10. Club scouts attend league days and Grand Finals.</p>
+      <p class="lead" data-ck="seasonP">Two seasons a year, each with 10 tournament Saturdays held every second week (5 per school term), starting 23 January 2027. Every round earns ladder points in your division, and rounds 9 and 10 are Crown Rounds worth double points. The top 8 teams play the Grand Final after round 10; to qualify, a team must play at least 6 of the 10 rounds. Club scouts attend league days and Grand Finals.</p>
       <p class="lead" style="margin-top:14px">Each division needs at least 6 teams to run on a Saturday. If an age group is short, we combine it with the neighbouring age group in the same price band (never more than two consecutive age groups). If a division still has fewer than 6 teams, it does not run that Saturday and entry for that Saturday is refunded in full.</p>
     </div>
-    <div class="ck-gf reveal"><span>Grand Final prizes</span><b>$5,000</b><small>16+ Open winners. $4,000 for U12 to U16 and $3,000 for U8 to U11.</small></div>
+    <div class="ck-gf reveal"><span>Grand Final prizes</span><b>$5,000</b><small>16+ Open winners. $4,000 for U12 to U16 and $3,000 for U8 to U11.<br>Grand Final entry per team: $500 U8 to U11, $670 U12 to U16, $850 16+ Open.</small></div>
   </div>
   <div class="wrap solo" data-ck="lcPromo">
     <div class="ck-launch reveal">
@@ -700,6 +700,7 @@ fbq('track', 'PageView');
     <details><summary>Who runs Cage Kings?</summary><p>Cage Kings is run by Prodigy Futbol Lab, a high-performance football academy in Oakleigh, Melbourne.</p></details>
     <details><summary>Which age group is my team?</summary><p>Age groups go by year of birth and roll over every 1 January (the Launch Cup uses 2027 age groups). Register in the age group of your oldest player: U8 is born <span data-by="8">2019</span>, U12 born <span data-by="12">2015</span>, U15 born <span data-by="15">2012</span>, U16 born <span data-by="16">2011</span>, and 16+ Open is born <span data-by="open">2010 or earlier</span>. Once entries close we set the divisions: an age group with 6 or more teams plays on its own, otherwise it is combined with the neighbouring age group in the same price band (U8 to U11, U12 to U16 or 16+ Open), never more than two consecutive age groups. Each squad may include one player one year older (a dispensation), and girls may play down one year.</p></details>
     <details><summary>Is there a minimum number of teams?</summary><p>Each division needs at least 6 teams to run on a Saturday. If an age group is short, we combine it with the neighbouring age group in the same price band (never more than two consecutive age groups). If a division still has fewer than 6 teams, it does not run that Saturday and entry for that Saturday is refunded in full.</p></details>
+    <details><summary>How do teams qualify for the Grand Final?</summary><p>The top 8 teams on each division's ladder after round 10 play the Grand Final, as long as they have played at least 6 of the 10 rounds. Points: win 3, draw 1, loss 0, and rounds 9 and 10 (Crown Rounds) count double. Grand Final entry is paid separately: $500 for U8 to U11, $670 for U12 to U16 and $850 for 16+ Open.</p></details>
     <details><summary>How big is a squad?</summary><p>Every division plays 5v5 with rolling substitutions. Teams need at least 5 players, with no maximum squad size.</p></details>
     <details data-ck="faqPay"><summary>How do I pay for the Launch Cup?</summary><p>Register your team on this page. No payment is needed yet. Once entries close on Monday 30 November, we'll email you your division, session time and the bank transfer details. Please don't pay until you receive that email. Entry is refunded in full only if a division is called off.</p></details>
     <details><summary>How are prizes paid?</summary><p>Prize money is paid to the winning team on the day.</p></details>
@@ -771,7 +772,7 @@ function ckLabel(iso,long){var d=new Date(iso+'T12:00:00Z'),M=['Jan','Feb','Mar'
     var S=CK.season,first=S===2027;
     var b=el('heroBtn');if(b)b.textContent='Register for the '+S+' League';
     set('heroP','Fast, nonstop 5v5 futsal with cash prizes for the winners. Walls in. No offside. Age groups from U8 to 16+ Open, a fortnightly Saturday league'+(first?' from 23 January 2027':'')+', and club scouts at league days and Grand Finals.');
-    set('seasonP','Two seasons a year, each with 10 tournament Saturdays held every second week (5 per school term)'+(first?', starting 23 January 2027':'')+'. Every round earns ladder points in your division, and the top 8 teams play the Grand Final after round 10. Club scouts attend league days and Grand Finals.');
+    set('seasonP','Two seasons a year, each with 10 tournament Saturdays held every second week (5 per school term)'+(first?', starting 23 January 2027':'')+'. Every round earns ladder points in your division, and rounds 9 and 10 are Crown Rounds worth double points. The top 8 teams play the Grand Final after round 10; to qualify, a team must play at least 6 of the 10 rounds. Club scouts attend league days and Grand Finals.');
     var lc=document.getElementById('launch');if(lc)lc.style.display='none';
     hide('lcPromo');
     set('regH','Register for the <span class="red">'+S+' League</span>');
