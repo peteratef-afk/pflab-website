@@ -780,7 +780,7 @@ function ckLabel(iso,long){var d=new Date(iso+'T12:00:00Z'),M=['Jan','Feb','Mar'
     set('formIntro','Register for the '+S+' Cage Kings Saturday league. Full-season teams lock in all 10 rounds with 10% off. Round-by-round teams pick their Saturdays. Standby teams are on call when a slot opens and pay only for the Saturdays they play.');
     set('regAs','<option value="">Select</option><option>Full-season team</option><option>Round-by-round team (pick your Saturdays)</option><option>Standby team (fill in on short notice)</option>');
     var now=CK.now,seasons=CK_SEASONS.filter(function(x){return ckCutoff(x.sats[0])>now}),
-        sats=[];CK_SEASONS.forEach(function(x){x.sats.forEach(function(d){if(ckCutoff(d)>now)sats.push(d)})});sats=sats.slice(0,8);
+        sats=[];CK_SEASONS.forEach(function(x){var left=x.sats.filter(function(d){return ckCutoff(d)>now});if(left.length&&(!sats.length||sats.length<4))sats=sats.concat(left)});
     var ss=document.querySelector('[data-ck="seasonPick"] select');
     ss.innerHTML='<option value="">Select</option>'+seasons.map(function(x){return '<option value="'+x.name+'">'+x.name+': '+ckLabel(x.sats[0])+' to '+ckLabel(x.sats[x.sats.length-1])+', Grand Final '+ckDay(x.gf)+' '+ckLabel(x.gf)+'</option>'}).join('');
     document.querySelector('.ck-sats').innerHTML=sats.map(function(d){return '<label><input type="checkbox" value="'+d+'"><span>Sat '+ckLabel(d)+'</span></label>'}).join('');
