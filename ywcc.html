@@ -332,6 +332,14 @@ header.scrolled .ck-bar,header:has(.links.open) .ck-bar{display:none}
 @media (max-width:640px){.ck-bar{font-size:12px;padding:8px 12px}.ck-bar .ck-x{display:none}.hero,.y-hero,.c-hero{padding-top:150px}}
 </style>
 <style>
+.fh{font-size:22px;margin:6px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
+.fh:first-of-type{border-top:0;padding-top:0}
+.fh span{font-family:var(--body);font-size:13px;text-transform:none;color:var(--muted);letter-spacing:0}
+.consent{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:#ccc;margin:6px 0 0;cursor:pointer}
+.consent input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--red)}
+input.bad,select.bad{border-color:var(--red)}
+select:disabled{opacity:.55}
+.eoi{margin-top:60px;padding-top:56px;border-top:1px solid var(--line);scroll-margin-top:90px}
 .y-hero{min-height:88vh;display:flex;align-items:center;padding:140px 0 80px;position:relative;overflow:hidden;background:radial-gradient(800px 600px at 85% 40%,rgba(237,32,36,.28),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(30,45,140,.45),transparent 60%),#000}
 .y-hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
 .y-hero h1{font-size:clamp(52px,8vw,112px);margin:20px 0 24px}
@@ -554,7 +562,7 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
       <h1>Represent<br><span class="outline" style="-webkit-text-stroke:2px #fff;color:transparent">Australia.</span></h1>
       <p>Prodigy Futbol Lab is the local representative for the Australian squad competing in the Youth World Cup Challenge, an international youth tournament hosted in New York in 2026 and Rio de Janeiro in 2027. Trials for the Rio 2027 squads are coming to PFL in early 2027.</p>
       <div class="cta-row">
-        <a href="#rio-2027" class="btn">Rio 2027 trials</a>
+        <a href="#eoi" class="btn">Rio 2027 EOI</a>
         <a href="https://www.instagram.com/aus_youthworldcupchallenge/" class="btn ghost" target="_blank" rel="noopener">Follow the squad</a>
         <a href="#ny-2026" class="btn ghost">Our New York story</a>
       </div>
@@ -579,16 +587,79 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
       <div class="rio-card"><div class="k">The experience</div><h3>Represent Australia</h3><p>Compete against young players from around the world in one of football's most iconic cities.</p></div>
     </div>
     <div class="rio-steps reveal">
-      <div><span>01</span><b>Apply now</b><p>Register your interest by WhatsApp or email.</p></div>
-      <div><span>02</span><b>Trial at PFL</b><p>Attend trials in early 2027. We'll send dates to everyone who applies.</p></div>
+      <div><span>01</span><b>Submit EOI</b><p>Submit the expression of interest form below.</p></div>
+      <div><span>02</span><b>Trial at PFL</b><p>Attend trials in early 2027. We'll send dates to everyone who submits an EOI.</p></div>
       <div><span>03</span><b>Get selected</b><p>Selected players join the U10, U12 or U14 squad.</p></div>
       <div><span>04</span><b>Rio 2027</b><p>Fly to Brazil and compete from 10 to 15 August 2027.</p></div>
     </div>
-    <div class="cta-row reveal" style="margin-top:34px">
-      <a href="https://wa.me/61421441200?text=Hi%20PFL%2C%20I%27d%20like%20to%20apply%20for%20Youth%20World%20Cup%202027%20trials.%20Player%20name%3A%20%20Age%20group%3A%20" class="btn" target="_blank" rel="noopener">Apply via WhatsApp</a>
-      <a href="mailto:info@pflab.com.au?subject=Youth%20World%20Cup%202027%20trials%20application" class="btn ghost">Apply via email</a>
+    <div class="form-grid eoi" id="eoi">
+      <div class="reveal">
+        <div class="eyebrow">Rio 2027 trials</div>
+        <h2>Expression of interest</h2>
+        <p class="lead">Register your player for the Rio 2027 trials. Everyone who submits an expression of interest will be sent trial dates and squad information.</p>
+        <ul class="checks">
+          <li>Trial dates for your player's age group</li>
+          <li>Squad selection news</li>
+          <li>Tour details for Rio de Janeiro, 10 to 15 August 2027</li>
+        </ul>
+        <p class="note" style="margin-top:26px"><b style="color:#fff">One form per child.</b> If you have more than one player, submit the form again for each child.</p>
+        <p class="note" style="margin-top:12px">Questions? WhatsApp <a href="https://wa.me/61421441200" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">0421 441 200</a> or email <a href="mailto:info@pflab.com.au" style="color:#fff;text-decoration:underline">info@pflab.com.au</a>.</p>
+      </div>
+      <div class="reveal">
+        <form id="eoiForm" novalidate>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <h3 class="fh">Primary guardian</h3>
+          <div class="field"><label for="e_pg_name">First &amp; last name *</label><input id="e_pg_name" name="Primary guardian name" required autocomplete="name"></div>
+          <div class="row">
+            <div class="field"><label for="e_pg_email">Email address *</label><input id="e_pg_email" name="Primary guardian email" type="email" required autocomplete="email"></div>
+            <div class="field"><label for="e_pg_mobile">Mobile number *</label><input id="e_pg_mobile" name="Primary guardian mobile" type="tel" required autocomplete="tel" placeholder="04xx xxx xxx"></div>
+          </div>
+          <h3 class="fh">Secondary guardian <span>(optional)</span></h3>
+          <div class="field"><label for="e_sg_name">First &amp; last name</label><input id="e_sg_name" name="Secondary guardian name" autocomplete="off"></div>
+          <div class="row">
+            <div class="field"><label for="e_sg_email">Email address</label><input id="e_sg_email" name="Secondary guardian email" type="email" autocomplete="off"></div>
+            <div class="field"><label for="e_sg_mobile">Mobile number</label><input id="e_sg_mobile" name="Secondary guardian mobile" type="tel" autocomplete="off" placeholder="04xx xxx xxx"></div>
+          </div>
+          <h3 class="fh">Player</h3>
+          <div class="row">
+            <div class="field"><label for="e_pl_name">First &amp; last name *</label><input id="e_pl_name" name="Player name" required></div>
+            <div class="field"><label for="e_pl_dob">Date of birth *</label><input id="e_pl_dob" name="Date of birth" required inputmode="numeric" autocomplete="off" placeholder="DD/MM/YY" maxlength="8"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="e_squad">Age group *</label>
+              <select id="e_squad" name="Age group" required><option value="">Select</option><option>U10</option><option>U12</option><option>U14</option></select></div>
+            <div class="field"><label for="e_gender">Squad *</label>
+              <select id="e_gender" name="Squad" required><option value="">Select</option><option>Boys</option><option>Girls</option></select></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="e_grade">Current grading *</label>
+              <select id="e_grade" name="Current grading" required disabled><option value="">Select age group first</option></select></div>
+            <div class="field"><label for="e_pos">Preferred playing position *</label>
+              <select id="e_pos" name="Preferred position" required><option value="">Select</option><option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Winger</option><option>Striker</option></select></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="e_foot">Primary foot *</label>
+              <select id="e_foot" name="Primary foot" required><option value="">Select</option><option>Right</option><option>Left</option><option>Both</option></select></div>
+            <div class="field"><label for="e_club">Previous club *</label><input id="e_club" name="Previous club" required></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="e_ffv">FFV number</label><input id="e_ffv" name="FFV number" inputmode="numeric" placeholder="If known"></div>
+            <div class="field"><label for="e_pass">Current passport? *</label>
+              <select id="e_pass" name="Current passport" required><option value="">Select</option><option>Yes</option><option>No, will apply</option><option>Not sure</option></select></div>
+          </div>
+          <label class="consent"><input type="checkbox" id="e_consent" required> I agree to Prodigy Futbol Lab contacting me by email, SMS and phone about the Youth World Cup Challenge Rio 2027 trials and squad.</label>
+          <button class="btn" type="submit" id="eoiBtn" style="width:100%;justify-content:center;margin-top:18px">Submit expression of interest</button>
+          <p class="form-foot" id="eoiErr" style="color:var(--red);display:none"></p>
+          <p class="form-foot">Submitting an expression of interest does not guarantee selection. Your details are only used by PFL and are never sold. <a href="privacy.html" style="color:inherit;text-decoration:underline">Privacy policy</a></p>
+        </form>
+        <div class="done" id="eoiDone">
+          <div class="eyebrow">Expression of interest received</div>
+          <h3 style="font-size:36px;margin:12px 0 6px">Thanks, <span id="eoiChild">we've got it</span>.</h3>
+          <p style="color:var(--muted)">We'll be in touch with trial dates and squad information for Rio 2027. Have another player? Add them now.</p>
+          <div class="cta-row" style="margin-top:20px"><button class="btn" type="button" id="eoiAnother">Add another child</button></div>
+        </div>
+      </div>
     </div>
-    <p class="note" style="margin-top:14px">When applying, please include the player's name, age group and whether they're a boy or girl. Prefer updates first? <a href="contact.html#join" style="color:#fff;text-decoration:underline">Join our mailing list</a>.</p>
   </div>
 </section>
 
@@ -601,7 +672,7 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
     </div>
     <div class="hosts">
       <div class="host ny reveal"><span class="yr">2026</span><div class="k">2026 edition · Completed</div><h3>New York</h3><p>United States. Our squad competed in 2026.</p></div>
-      <div class="host rio reveal"><span class="yr">2027</span><div class="k">2027 edition · Up next</div><h3>Rio de Janeiro</h3><p>Brazil, 10 to 15 August 2027. U10, U12 and U14 boys and girls squads. <a href="#rio-2027" style="color:#fff;text-decoration:underline">Apply for trials</a></p></div>
+      <div class="host rio reveal"><span class="yr">2027</span><div class="k">2027 edition · Up next</div><h3>Rio de Janeiro</h3><p>Brazil, 10 to 15 August 2027. U10, U12 and U14 boys and girls squads. <a href="#eoi" style="color:#fff;text-decoration:underline">Submit an EOI</a></p></div>
     </div>
   </div>
 </section>
@@ -711,7 +782,7 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
       <div class="st-end reveal">
         <p>New York was just the beginning.</p>
         <h3>Next stop: <span class="red">Rio de Janeiro 2027</span></h3>
-        <a href="#rio-2027" class="btn">Apply for Rio 2027 trials</a>
+        <a href="#eoi" class="btn">Rio 2027 expression of interest</a>
       </div>
     </div>
   </div>
@@ -758,7 +829,7 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
   </div>
 </footer>
 
-<div class="float"><a href="https://wa.me/61421441200?text=Hi%20PFL%2C%20I%27m%20interested%20in%20the%20Australia%20Youth%20World%20Cup%20Challenge%20squad." class="btn" target="_blank" rel="noopener">Apply for Rio 2027</a></div>
+<div class="float"><a href="#eoi" class="btn">Rio 2027 EOI</a></div>
 
 <script>
 (function(){
@@ -829,6 +900,40 @@ document.addEventListener('click',function(e){
   if(h.indexOf('wa.me')>-1)m='WhatsApp';else if(h.indexOf('tel:')===0)m='Call';else if(h.indexOf('sms:')===0)m='Text';else if(h.indexOf('mailto:')===0)m='Email';
   if(m)fbq('track','Contact',{content_name:m,content_category:document.title});
 },true);
+</script>
+<script>
+(function(){
+  var f=document.getElementById('eoiForm');if(!f)return;
+  var dn=document.getElementById('eoiDone'),er=document.getElementById('eoiErr'),bt=document.getElementById('eoiBtn'),sq=document.getElementById('e_squad'),gr=document.getElementById('e_grade'),dob=document.getElementById('e_pl_dob');
+  var G={U10:['Kangas','Wallabies'],U12:['Kangas','Wallabies'],U14:['NPL1','NPL2','Community']};
+  function setG(){var o=G[sq.value];gr.innerHTML=o?'<option value="">Select</option>'+o.map(function(x){return '<option>'+x+'</option>'}).join(''):'<option value="">Select age group first</option>';gr.disabled=!o}
+  sq.addEventListener('change',setG);
+  dob.addEventListener('input',function(){var d=dob.value.replace(/\D/g,'').slice(0,6);dob.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d});
+  function em(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();er.style.display='none';var bad=[];
+    f.querySelectorAll('[required]').forEach(function(i){var v=i.type==='checkbox'?i.checked:i.value.trim()!=='';
+      if(v&&i.type==='email')v=em(i.value.trim());if(v&&i.id==='e_pg_mobile')v=okPhone(i.value);if(v&&i.id==='e_pl_dob')v=/^\d{2}\/\d{2}\/\d{2}$/.test(i.value);
+      if(i.type!=='checkbox')i.classList.toggle('bad',!v);if(!v)bad.push(i)});
+    var sm=document.getElementById('e_sg_mobile'),se=document.getElementById('e_sg_email');
+    if(sm.value.trim()&&!okPhone(sm.value)){sm.classList.add('bad');bad.push(sm)}else sm.classList.remove('bad');
+    if(se.value.trim()&&!em(se.value.trim())){se.classList.add('bad');bad.push(se)}else se.classList.remove('bad');
+    if(bad.length){er.textContent=document.getElementById('e_consent').checked?'Please check the highlighted fields (mobile as 04xx xxx xxx, date of birth as DD/MM/YY).':'Please complete the highlighted fields and tick the consent box.';er.style.display='block';bad[0].focus();return}
+    var d={};f.querySelectorAll('input[name],select[name]').forEach(function(i){d[i.name]=i.value.trim()});
+    if(d._honey)return;delete d._honey;
+    d._subject='YWCC Rio 2027 EOI: '+d['Player name']+' ('+d['Age group']+' '+d['Squad']+')';d._template='table';d._replyto=d['Primary guardian email'];d.Page='ywcc.html#eoi';
+    bt.disabled=true;bt.textContent='Sending...';
+    fetch('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
+      .then(function(){document.getElementById('eoiChild').textContent='we\'ve received '+d['Player name'].split(' ')[0]+'\'s EOI';f.style.display='none';dn.classList.add('show');if(typeof fbq==='function')fbq('track','Lead',{content_name:'YWCC Rio 2027 EOI'});dn.scrollIntoView({behavior:'smooth',block:'start'})})
+      .catch(function(){var b=Object.keys(d).filter(function(k){return k.charAt(0)!=='_'}).map(function(k){return k+': '+(d[k]||'-')}).join('\n');er.innerHTML='Sorry, that didn\'t go through. <a href="mailto:info@pflab.com.au?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent(b)+'" style="color:#fff;text-decoration:underline">Send it by email instead</a>.';er.style.display='block'})
+      .then(function(){bt.disabled=false;bt.textContent='Submit expression of interest'});
+  });
+  document.getElementById('eoiAnother').addEventListener('click',function(){
+    ['e_pl_name','e_pl_dob','e_squad','e_gender','e_pos','e_foot','e_club','e_ffv','e_pass'].forEach(function(id){document.getElementById(id).value=''});setG();
+    dn.classList.remove('show');f.style.display='block';document.getElementById('e_pl_name').focus();
+  });
+})();
 </script>
 </body>
 </html>
