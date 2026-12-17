@@ -72,6 +72,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   .players td[data-l]::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 }
 </style>
+<script src="/pflsend.js"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -265,7 +266,7 @@ function ckAgeOptions(sel,suffix,extra){var Y=ckAgeYear(),cur=sel.value,h='<opti
     data._autoresponse='Thanks, we have received the teamsheet for '+data['Team name']+' ('+data['Division']+', '+players.length+' players).\n\nIf you need to add or change a player, just reply to this email.\n\nSee you in the cage.\nCage Kings | Earn the crown.\nHosted by Prodigy Futbol Lab';
 
     var btn=f.querySelector('button[type=submit]'),lbl=btn.textContent;btn.disabled=true;btn.textContent='Sending...';
-    fetch('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    pflSend('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){if(!r.ok)throw 0;return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}if(j&&String(j.success)==='false')throw 0})})
       .then(function(){f.style.display='none';document.getElementById('doneMsg').textContent='Thanks. The teamsheet for '+data['Team name']+' ('+players.length+' players) is in. A copy is on its way to '+data['Manager email']+'.';document.getElementById('done').classList.add('show');window.scrollTo(0,0)},
             function(){err.innerHTML='Sorry, that did not go through. <a href="'+esc(mailLink(data))+'" style="color:#fff;text-decoration:underline">Tap here to send it by email instead</a>, or try again in a moment.';err.style.display='block'})

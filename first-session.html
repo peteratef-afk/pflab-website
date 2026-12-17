@@ -407,6 +407,7 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1483114940349180&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<script src="/pflsend.js"></script>
 </head>
 <body>
 
@@ -565,7 +566,7 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
       if(!isPhone()){document.getElementById('fsText').style.display='none';document.getElementById('fsTextWrap').textContent='Prefer to talk now? Call Tom on 0416 121 596.'}
       f.style.display='none';document.getElementById('fsDone').classList.add('show');document.getElementById('fsDone').scrollIntoView({behavior:'smooth',block:'center'});
     };
-    fetch('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+    pflSend('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json()}).then(function(j){if(String(j.success)!=='true')throw 0;done()})
       .catch(function(){btn.disabled=false;btn.textContent='Claim my offer';var body='Hi Coach Tom, it\'s '+g('fsName')+' ('+g('fsMob')+'). I\'d like to claim the '+offer+' offer for '+g('fsPlayer')+', age '+g('fsAge')+'.';err.innerHTML='Sorry, that didn\'t go through. <a href="sms:0416121596?&body='+encodeURIComponent(body)+'" style="color:#fff;text-decoration:underline">Text Tom instead</a> or call 0416 121 596.';err.style.display='block'});
   });
@@ -626,7 +627,7 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
       val('hear')?'Heard about PFL via: '+val('hear'):'',
       val('msg')?'Notes: '+val('msg'):''].filter(Boolean);
     var text=lines.join('\n');
-    try{fetch('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'PFL website enquiry: '+val('child'),_template:'table',Parent:val('pname'),Mobile:val('phone'),Player:val('child'),Age:val('age'),Club:val('club')||'-','Interested in':ints.length?ints.join(', '):'Not sure yet','Heard about PFL via':val('hear')||'-',Notes:val('msg')||'-',Page:location.pathname})}).catch(function(){})}catch(x){}
+    try{pflSend('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'PFL website enquiry: '+val('child'),_template:'table',Parent:val('pname'),Mobile:val('phone'),Player:val('child'),Age:val('age'),Club:val('club')||'-','Interested in':ints.length?ints.join(', '):'Not sure yet','Heard about PFL via':val('hear')||'-',Notes:val('msg')||'-',Page:location.pathname})}).catch(function(){})}catch(x){}
     document.getElementById('summary').textContent=text;
     document.getElementById('smsLink').setAttribute('href','sms:0416121596?&body='+encodeURIComponent(text));
     form.style.display='none';done.classList.add('show');if(typeof fbq==='function')fbq('track','Lead',{content_name:'Booking enquiry'});
@@ -655,7 +656,7 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
       if(data._honey)return;delete data._honey;
       data._subject='PFL mailing list: '+data['Player name'];data._template='table';data._replyto=data['Primary guardian email'];
       jb.disabled=true;jb.textContent='Sending...';
-      fetch('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      pflSend('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
         .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0;})})
         .then(function(){document.getElementById('joinChild').textContent='we\'ve added '+data['Player name'].split(' ')[0];jf.style.display='none';jd.classList.add('show');if(typeof fbq==='function')fbq('track','CompleteRegistration',{content_name:'Mailing list'});jd.scrollIntoView({behavior:'smooth',block:'start'})})
         .catch(function(){var body=Object.keys(data).filter(function(k){return k.charAt(0)!=='_'}).map(function(k){return k+': '+(data[k]||'-')}).join('\n');var ml='mailto:info@pflab.com.au?subject='+encodeURIComponent('PFL mailing list: '+data['Player name'])+'&body='+encodeURIComponent(body);je.innerHTML='Sorry, that didn\'t go through. <a href="'+ml+'" style="color:#fff;text-decoration:underline">Tap here to send it by email instead</a>, or try again in a moment.';je.style.display='block'})

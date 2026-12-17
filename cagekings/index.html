@@ -351,6 +351,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '1483114940349180');
 fbq('track', 'PageView');
 </script>
+<script src="/pflsend.js"></script>
 </head>
 <body>
 
@@ -888,7 +889,7 @@ var CK_FEES={'16+ Open (5v5)':550};for(var _a=8;_a<=16;_a++)CK_FEES['U'+_a+' (5v
           else if(typeof fbq==='function')fbq('track','CompleteRegistration',{content_name:f.dataset.subject});
           done.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){if(!ok)showErr()}}
       var btn=f.querySelector('button[type=submit]'),lbl=btn.textContent;btn.disabled=true;btn.textContent='Sending...';var wait=f.querySelector('.ck-wait');if(!wait){wait=document.createElement('p');wait.className='ck-note ck-wait';wait.style.textAlign='center';wait.textContent='This can take up to a minute. Please don\'t close the page.';btn.insertAdjacentElement('afterend',wait)}wait.hidden=false;
-      fetch('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      pflSend('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
         .then(function(r){if(!r.ok)throw 0;return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}if(j&&String(j.success)==='false')throw 0})})
         .then(function(){showDone(true)},function(){if(isTeam)showDone(false);else showErr()})
         .then(function(){btn.disabled=false;btn.textContent=lbl;wait.hidden=true});
