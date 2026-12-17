@@ -647,6 +647,14 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
             <div class="field"><label for="e_pass">Current passport? *</label>
               <select id="e_pass" name="Current passport" required><option value="">Select</option><option>Yes</option><option>No, will apply</option><option>Not sure</option></select></div>
           </div>
+          <h3 class="fh">Travelling family</h3>
+          <p class="form-foot" style="margin:-4px 0 14px">At least one parent or guardian must travel with each player.</p>
+          <div class="row">
+            <div class="field"><label for="e_adults">Adults travelling *</label>
+              <select id="e_adults" name="Adults travelling" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+            <div class="field"><label for="e_kids">Other children travelling *</label>
+              <select id="e_kids" name="Other children travelling (not incl. player)" required><option value="">Select</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+          </div>
           <label class="consent"><input type="checkbox" id="e_consent" required> I agree to Prodigy Futbol Lab contacting me by email, SMS and phone about the Youth World Cup Challenge Rio 2027 trials and squad.</label>
           <button class="btn" type="submit" id="eoiBtn" style="width:100%;justify-content:center;margin-top:18px">Submit expression of interest</button>
           <p class="form-foot" id="eoiErr" style="color:var(--red);display:none"></p>
