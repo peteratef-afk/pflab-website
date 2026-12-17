@@ -964,12 +964,16 @@ document.addEventListener('click',function(e){
     if(d._honey)return;delete d._honey;
     d._subject='YWCC Rio 2027 EOI: '+d['Player name']+' ('+d['Squad']+')';d._template='table';d._replyto=d['Primary guardian email'];d.Page='ywcc.html#eoi';
     bt.disabled=true;bt.textContent='Sending...';
-    fetch('https://formsubmit.co/ajax/info@pflab.com.au',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
-      .then(function(){document.getElementById('eoiChild').textContent='we\'ve received '+d['Player name'].split(' ')[0]+'\'s EOI';f.style.display='none';dn.classList.add('show');if(typeof fbq==='function')fbq('track','Lead',{content_name:'YWCC Rio 2027 EOI'});dn.scrollIntoView({behavior:'smooth',block:'start'})})
-      .catch(function(){var b=Object.keys(d).filter(function(k){return k.charAt(0)!=='_'}).map(function(k){return k+': '+(d[k]||'-')}).join('\n');er.innerHTML='Sorry, that didn\'t go through. <a href="mailto:info@pflab.com.au?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent(b)+'" style="color:#fff;text-decoration:underline">Send it by email instead</a>.';er.style.display='block'})
-      .then(function(){bt.disabled=false;bt.textContent='Submit expression of interest'});
+    // Standard (non-AJAX) FormSubmit POST: the AJAX endpoint was hanging. FormSubmit redirects back here with ?eoi=sent
+    try{sessionStorage.setItem('eoiName',d['Player name'].split(' ')[0])}catch(x){}
+    if(typeof fbq==='function')fbq('track','Lead',{content_name:'YWCC Rio 2027 EOI'});
+    d._captcha='false';d._next='https://www.pflab.com.au/ywcc.html?eoi=sent#eoi';
+    var pf=document.createElement('form');pf.method='POST';pf.action='https://formsubmit.co/info@pflab.com.au';pf.style.display='none';
+    Object.keys(d).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=d[k]||'-';pf.appendChild(i)});
+    document.body.appendChild(pf);pf.submit();
   });
+  if(/[?&]eoi=sent/.test(location.search)){var nm='';try{nm=sessionStorage.getItem('eoiName')||''}catch(x){}
+    document.getElementById('eoiChild').textContent=nm?'we\'ve received '+nm+'\'s EOI':'we\'ve received your EOI';f.style.display='none';dn.classList.add('show');setTimeout(function(){dn.scrollIntoView({block:'start'})},300)}
   document.getElementById('eoiAnother').addEventListener('click',function(){
     ['e_pl_name','e_pl_dob','e_squad','e_pos','e_foot','e_club','e_ffv','e_pass'].forEach(function(id){document.getElementById(id).value=''});setG();
     dn.classList.remove('show');f.style.display='block';document.getElementById('e_pl_name').focus();
