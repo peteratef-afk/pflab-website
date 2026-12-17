@@ -963,14 +963,14 @@ document.addEventListener('click',function(e){
     var d={};f.querySelectorAll('input[name],select[name]').forEach(function(i){d[i.name]=i.value.trim()});
     if(d._honey)return;delete d._honey;
     d._subject='YWCC Rio 2027 EOI: '+d['Player name']+' ('+d['Squad']+')';d._template='table';d._replyto=d['Primary guardian email'];d.Page='ywcc.html#eoi';
-    bt.disabled=true;bt.textContent='Sending...';
-    // Standard (non-AJAX) FormSubmit POST: the AJAX endpoint was hanging. FormSubmit redirects back here with ?eoi=sent
-    try{sessionStorage.setItem('eoiName',d['Player name'].split(' ')[0])}catch(x){}
+    // Send in the background (hidden frame) so the parent never waits on FormSubmit; it keeps processing server-side.
     if(typeof fbq==='function')fbq('track','Lead',{content_name:'YWCC Rio 2027 EOI'});
-    d._captcha='false';d._next='https://www.pflab.com.au/ywcc.html?eoi=sent#eoi';
-    var pf=document.createElement('form');pf.method='POST';pf.action='https://formsubmit.co/info@pflab.com.au';pf.style.display='none';
+    d._captcha='false';d._next='https://www.pflab.com.au/robots.txt';
+    var fr=document.getElementById('eoiSink');if(!fr){fr=document.createElement('iframe');fr.name=fr.id='eoiSink';fr.style.display='none';document.body.appendChild(fr)}
+    var pf=document.createElement('form');pf.method='POST';pf.action='https://formsubmit.co/info@pflab.com.au';pf.target='eoiSink';pf.style.display='none';
     Object.keys(d).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=d[k]||'-';pf.appendChild(i)});
-    document.body.appendChild(pf);pf.submit();
+    document.body.appendChild(pf);pf.submit();setTimeout(function(){pf.remove()},1000);
+    document.getElementById('eoiChild').textContent='we\'ve received '+d['Player name'].split(' ')[0]+'\'s EOI';f.style.display='none';dn.classList.add('show');dn.scrollIntoView({behavior:'smooth',block:'start'});
   });
   if(/[?&]eoi=sent/.test(location.search)){var nm='';try{nm=sessionStorage.getItem('eoiName')||''}catch(x){}
     document.getElementById('eoiChild').textContent=nm?'we\'ve received '+nm+'\'s EOI':'we\'ve received your EOI';f.style.display='none';dn.classList.add('show');setTimeout(function(){dn.scrollIntoView({block:'start'})},300)}
