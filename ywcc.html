@@ -400,6 +400,14 @@ select:disabled{opacity:.55}
 .ny-facts b{font-family:var(--display);font-weight:400;font-size:40px;text-transform:uppercase;line-height:1}
 .ny-facts span{color:var(--muted);font-size:15px;margin-top:8px}
 .story{background:#000;padding:0}
+.ny-film{background:#000;padding:70px 0 30px}
+.ny-film .yv{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000 url(img/ywcc/stage-team.jpg?v=c2) center/cover;cursor:pointer;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(237,32,36,.25)}
+.ny-film .yv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ny-film .yv .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.5);z-index:1}
+.ny-film .yv .play:after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.ny-film .yv:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,.1))}
+.ny-film .yv span{position:absolute;left:20px;bottom:16px;font-weight:700;letter-spacing:.04em;z-index:1}
+
 .st-hero{position:relative;overflow:hidden;background:#000}
 .st-hero>img{display:block;width:100%;height:78vh;min-height:460px;object-fit:cover;object-position:center 25%}
 .st-hero::after{content:"";position:absolute;left:0;right:0;top:0;height:78vh;min-height:460px;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,#000 100%);pointer-events:none}
@@ -703,6 +711,16 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){b.href=p+'cagekings/#launch';
       </div>
     </div>
   </div>
+
+  <!-- NY FILM -->
+  <div class="ny-film" id="ny-film">
+    <div class="wrap">
+      <div class="eyebrow">Watch</div>
+      <h2 style="margin-bottom:22px">The New York 2026 film</h2>
+      <div class="yv" id="nyv" data-id="-NTMK0iBOnU" role="button" tabindex="0" aria-label="Play the New York 2026 film"><div class="play"></div><span>New York 2026 · Play with sound</span></div>
+    </div>
+  </div>
+  <script>(function(){var b=document.getElementById('nyv');function go(){var id=b.dataset.id;b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Youth World Cup Challenge New York 2026" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';b.style.cursor='default'}b.addEventListener('click',go,{once:true});b.addEventListener('keydown',function(e){if(e.key==='Enter')go()})})();</script>
 
   <!-- CH2 PREP -->
   <div class="wrap chapter" id="ch-prep">

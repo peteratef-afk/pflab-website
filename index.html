@@ -284,6 +284,14 @@ textarea{min-height:90px;resize:vertical}
 .ywcc-band .wrap{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:center}
 .ywcc-band img{width:100%;max-width:260px;filter:drop-shadow(0 20px 50px rgba(237,32,36,.3))}
 .ywcc-band .cta-row{margin-top:26px}
+.ywcc-band .wrap.yv-grid{grid-template-columns:1fr 1.15fr;gap:48px}
+.ywcc-band .y-logo{width:110px!important;max-width:110px!important;margin-bottom:18px}
+.yv{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000 url(img/ywcc/stage-team.jpg?v=c2) center/cover;box-shadow:0 30px 70px rgba(237,32,36,.28);border:1px solid rgba(255,255,255,.12)}
+.yv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yv-cap{margin-top:12px;font-size:.85rem;color:#bbb;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.yv-cap a{color:#fff;border-bottom:2px solid var(--red)}
+@media (max-width:1000px){.ywcc-band .wrap.yv-grid{grid-template-columns:1fr;gap:30px}.ywcc-band .wrap.yv-grid>div{min-width:0}.ywcc-band .cta-row .btn{max-width:100%;justify-content:center;text-align:center;overflow-wrap:anywhere}}
+
 .join{border-top:1px solid var(--line)}
 .fh{font-size:22px;margin:6px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
 .fh:first-of-type{border-top:0;padding-top:0}
@@ -897,16 +905,21 @@ else if(n>Date.parse('2026-11-30T20:00:00+11:00')){$('ckEyebrow').textContent='R
 
 <!-- YWCC TEASER -->
 <section class="ywcc-band">
-  <div class="wrap">
-    <img src="img/ywcc-logo.png?v=c2" alt="Australia Youth World Cup Challenge logo" loading="lazy">
+  <div class="wrap yv-grid">
     <div>
+      <img class="y-logo" src="img/ywcc-logo.png?v=c2" alt="Australia Youth World Cup Challenge logo" loading="lazy">
       <div class="eyebrow">Represent Australia</div>
       <h2>Youth World Cup Challenge</h2>
       <p class="lead">PFL is the local representative for the Australian squad in the Youth World Cup Challenge. Next stop: Rio de Janeiro, 10 to 15 August 2027, with U10 and U12 (mixed, boys and girls), Boys U14 and Girls U14 squads. Trials at PFL on Saturday 13 February 2027.</p>
       <div class="cta-row"><a href="ywcc.html#eoi" class="btn">Rio 2027 expression of interest</a><a href="https://www.instagram.com/aus_youthworldcupchallenge/" class="btn ghost" target="_blank" rel="noopener">Follow @aus_youthworldcupchallenge</a></div>
     </div>
+    <div>
+      <div class="yv" id="yv" data-id="-NTMK0iBOnU" aria-label="New York 2026 film"></div>
+      <div class="yv-cap"><span>New York 2026. Tap the video for sound.</span><a href="ywcc.html#ny-film">Watch the full film</a></div>
+    </div>
   </div>
 </section>
+<script>(function(){var b=document.getElementById('yv');if(!b)return;function go(){var id=b.dataset.id;b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1" title="Youth World Cup Challenge New York 2026" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'}if('IntersectionObserver'in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.disconnect()}},{rootMargin:'200px'});o.observe(b)}else go()})();</script>
 
 <!-- PATHWAY -->
 <section class="pathway">
