@@ -509,10 +509,6 @@ fbq('track', 'PageView');
           <div class="field"><label>Email *</label><input name="Contact email" type="email" required autocomplete="email"></div>
           <div class="field"><label>Mobile *</label><input name="Contact mobile" type="tel" required data-phone autocomplete="tel" placeholder="04xx xxx xxx"></div>
         </div>
-        <div class="row" data-leagueonly>
-          <div class="field"><label>Suburb</label><input name="Suburb" autocomplete="address-level2"></div>
-          <div class="field"><label>Current club (if any)</label><input name="Current club"></div>
-        </div>
         <div class="field ck-oq" data-oq data-leagueonly><label>Any players under 18 in this team? *</label><select name="Players under 18" data-oqreq><option value="">Select</option><option>Yes</option><option>No</option></select></div>
         <div class="ck-u18" data-u18 data-leagueonly>
           <h3 class="fh">Players under 18 <span>(parent or guardian consent)</span></h3>
@@ -588,7 +584,7 @@ fbq('track', 'PageView');
 <section class="ck-hero" id="home">
   <div class="wrap">
     <div>
-      <div class="eyebrow">5v5 Futsal · Hosted by Prodigy Futbol Lab</div>
+      <div class="eyebrow" data-ck="heroEyebrow">5v5 Futsal · Hosted by Prodigy Futbol Lab</div>
       <h1>Earn the<br><span class="red">crown.</span></h1>
       <p data-ck="heroP">Fast, nonstop 5v5 futsal with prize money for the winners. Walls in. No offside. Age groups from U8 to 16+ Open, a fortnightly Saturday league from 23 January 2027, and club scouts at league days and Grand Finals.</p>
       <div id="ck-founding" hidden style="border:1px solid #262626;border-left:6px solid #ED2024;background:#0b0b0b;padding:16px 18px;margin:18px 0 4px;max-width:620px">
@@ -604,10 +600,9 @@ fbq('track', 'PageView');
       </div>
       <div class="cta-row">
         <a href="#register" class="btn" data-ck-tab="interest" data-ck="heroBtn">Register for the Launch Cup</a>
-        <a href="launch-cup/" class="btn ghost">Launch Cup photos</a>
-        <a href="CageKings_Match_Rules_2027.pdf" class="btn ghost" target="_blank" rel="noopener">Match rules</a>
-        <a href="https://www.instagram.com/cagekingsfootball/" class="btn ghost" target="_blank" rel="noopener">Follow @cagekingsfootball</a>
+
       </div>
+      <p style="font-size:14px;color:#9a9a9a;margin:16px 0 0"><a href="launch-cup/" style="color:#fff;text-decoration:underline">Launch Cup photos</a> · <a href="CageKings_Match_Rules_2027.pdf" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Match rules</a> · <a href="https://www.instagram.com/cagekingsfootball/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">@cagekingsfootball</a></p>
     </div>
     <img src="../img/cagekings-logo.png" alt="Cage Kings logo">
   </div>
@@ -783,7 +778,7 @@ function ckLabel(iso,long){var d=new Date(iso+'T12:00:00Z'),M=['Jan','Feb','Mar'
   if(CK.phase==='league'){
     var S=CK.season,first=S===2027;
     var b=el('heroBtn');if(b)b.textContent='Register for the '+S+' League';
-    set('heroP','Fast, nonstop 5v5 futsal with prize money for the winners. Walls in. No offside. Age groups from U8 to 16+ Open, a fortnightly Saturday league'+(first?' from 23 January 2027':'')+', and club scouts at league days and Grand Finals.');
+    set('heroP','Fast, nonstop 5v5 futsal with prize money for the winners. Walls in. No offside. Age groups from U8 to 16+ Open, a fortnightly Saturday league'+(first?' from Saturday 23 January 2027 at Moorabbin Indoor Sports':'')+', and club scouts at league days and Grand Finals.');
     set('seasonP','Two seasons a year, each with 10 tournament Saturdays held every second week (5 per school term)'+(first?', starting 23 January 2027':'')+'. Every round earns ladder points in your division, and rounds 9 and 10 are Crown Rounds worth double points. The top 8 teams play the Grand Final after round 10; to qualify, a team must play at least 6 of the 10 rounds. Club scouts attend league days and Grand Finals.');
     var lc=document.getElementById('launch');if(lc)lc.style.display='none';
     hide('lcPromo');
@@ -812,7 +807,8 @@ function ckLabel(iso,long){var d=new Date(iso+'T12:00:00Z'),M=['Jan','Feb','Mar'
     set('payTerms',CK.founding?'I understand I pay nothing now. Full-season founding teams pay by Sunday 10 January, or half by then and the rest before round 3 (Sat 20 Feb). Round-by-round teams pay before their first Saturday. All fees must be paid before stepping on court, and entry is not refunded if my team withdraws. *':'I understand my place is confirmed only once payment is received, and all fees must be paid before stepping on court. Entry is not refunded if my team withdraws. *');
     set('listIntro','Be first to hear about new venues, season dates and events.');
     set('faqPay','<summary>How do I pay for the league?</summary><p>Full-season and round-by-round teams pay by bank transfer. The details appear as soon as you register, and we will email you a confirmation shortly after. Full-season teams get 10% off for paying all 10 rounds upfront before the season starts. Places are first paid, first in.'+(CK.founding?' <b>Season 1 founding offer:</b> register by Sunday 10 January and pay nothing until then. Founding full-season teams pay $2,870 (U8 to U11), $3,860 (U12 to U16) or $4,850 (16+ Open), in full by 10 January or half by then and the rest before round 3 (Sat 20 Feb). Round-by-round teams get 10% off their first round. Founding spots are limited in each division.':'')+' Standby teams pay once their Saturday is confirmed: by bank transfer, or in person at the venue if confirmed less than 24 hours before the day.</p>');
-    set('faqWhere','League venues for '+S+' will be announced soon. Grand Final venues will be announced during each season.');
+    set('faqWhere',first?'Season 1 is at Moorabbin Indoor Sports, 2/117 Cochranes Rd, Moorabbin, the same venue as the Launch Cup. Grand Final venues will be announced during each season.':'League venues for '+S+' will be announced soon. Grand Final venues will be announced during each season.');
+    if(first)set('heroEyebrow','5v5 futsal league · Starts Sat 23 Jan · Moorabbin Indoor Sports');
     var f=document.getElementById('f-interest');if(f)f.dataset.subject=S+' League registration';
   }
 })();
